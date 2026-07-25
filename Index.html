@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pendaftaran Pramuka Run 2026</title> <!-- ✏️ EDIT DI SINI: Ganti judul tab browser -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #087443;
+  --green2: #0b8b50;
+  --green-glow: rgba(8,116,67,0.25);
+  --gold: #f4b400;
+  --gold-dim: rgba(244,180,0,0.15);
+  --bg: #0a0a0a;
+  --surface: rgba(255,255,255,0.03);
+  --surface2: rgba(255,255,255,0.05);
+  --surface3: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.12);
+  --border-focus: rgba(8,116,67,0.5);
+  --text: #f5f5f5;
+  --text-secondary: #a1a1aa;
+  --muted: #71717a;
+  --white: #fff;
+  --wa: #16a05d;
+  --danger: #ef4444;
+  --radius: 16px;
+  --radius-sm: 11px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container { width: min(760px, 100%); margin: auto; padding: 0 16px 60px; }
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.04; mix-blend-mode: overlay;
+  pointer-events: none; z-index: 100;
+}
+
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora-blob {
+  position: absolute; border-radius: 50%; filter: blur(80px);
+  mix-blend-mode: screen; will-change: transform;
+  animation: aurora-float 20s infinite alternate ease-in-out;
+}
+.aurora-blob:nth-child(1) {
+  width: 50vw; height: 50vw; top: -20%; left: -10%;
+  background: rgba(8,116,67,0.15); animation-duration: 22s;
+}
+.aurora-blob:nth-child(2) {
+  width: 40vw; height: 40vw; top: 10%; right: -15%;
+  background: rgba(244,180,0,0.08); animation-duration: 18s; animation-delay: -5s;
+}
+.aurora-blob:nth-child(3) {
+  width: 35vw; height: 35vw; bottom: -10%; left: 20%;
+  background: rgba(8,116,67,0.12); animation-duration: 25s; animation-delay: -10s;
+}
+@keyframes aurora-float {
+  0%   { transform: translate(0,0) scale(1) rotate(0deg); }
+  33%  { transform: translate(30px,-50px) scale(1.1) rotate(10deg); }
+  66%  { transform: translate(-20px,20px) scale(0.95) rotate(-5deg); }
+  100% { transform: translate(0,0) scale(1) rotate(0deg); }
+}
+
+.hero {
+  position: relative; z-index: 1;
+  padding: 48px 24px 52px; text-align: center;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(8,116,67,0.08) 0%, transparent 100%);
+  overflow: hidden;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 20px, transparent 20px 40px);
+  opacity: 0.4;
+}
+
+.logo-wrap { display: inline-block; margin-bottom: 20px; position: relative; }
+
+.logo-img {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--gold);
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+  box-shadow: 0 0 40px var(--gold-dim), 0 0 80px rgba(244,180,0,0.08), 0 8px 32px rgba(0,0,0,0.5);
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.logo-img:hover { transform: scale(1.1); }
+
+.logo-fallback {
+  display: none;
+  width: 120px; height: 120px;
+  border-radius: 50%; border: 4px solid var(--gold);
+  background: #fff;
+  align-items: center; justify-content: center;
+  font-size: 52px;
+  box-shadow: 0 0 40px var(--gold-dim), 0 8px 32px rgba(0,0,0,0.5);
+  transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.logo-fallback:hover { transform: scale(1.1); }
+.logo-fallback.visible { display: flex; }
+
+.logo-ring {
+  position: absolute; inset: -14px; border-radius: 50%;
+  border: 2px dashed rgba(244,180,0,0.35);
+  animation: spinRing 15s linear infinite;
+}
+@keyframes spinRing { to { transform: rotate(360deg); } }
+
+.hero h1 {
+  font-size: 32px; font-weight: 900; letter-spacing: 6px;
+  text-transform: uppercase; color: var(--white);
+  margin: 0 0 8px; text-shadow: 0 2px 20px var(--green-glow);
+}
+.hero p {
+  font-size: 16px; font-weight: 500; color: var(--text-secondary); letter-spacing: 1px;
+}
+
+.banner-section { position: relative; z-index: 1; margin-top: 24px; }
+.banner-card {
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface); position: relative;
+}
+
+.banner-img {
+  width: 100%; display: block;
+  object-fit: cover;
+  max-height: 500px;
+  transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  position: relative; z-index: 2;
+}
+.banner-card:hover .banner-img { transform: scale(1.03); }
+
+.banner-img-fallback {
+  width: 100%; height: 320px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px;
+  background: linear-gradient(135deg, rgba(8,116,67,0.25), rgba(244,180,0,0.12));
+  color: var(--text-secondary); font-weight: 600; font-size: 15px; text-align: center;
+  position: relative; z-index: 2;
+}
+.banner-img-fallback .bf-icon { font-size: 56px; opacity: 0.6; }
+.banner-img-fallback .bf-text { font-size: 15px; font-weight: 600; }
+
+.progress-wrap { position: relative; z-index: 1; margin-top: 28px; }
+.progress { display: flex; gap: 6px; }
+.dot {
+  height: 6px; flex: 1; border-radius: 99px;
+  background: var(--surface2);
+  transition: background 0.5s, transform 0.3s, box-shadow 0.5s;
+}
+.dot.active {
+  background: var(--green); transform: scaleY(1.5);
+  box-shadow: 0 0 12px var(--green-glow);
+}
+.step-labels {
+  display: flex; justify-content: space-between; margin-top: 10px;
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.step-labels span.active-step { color: var(--green2); }
+
+.card {
+  position: relative; z-index: 1;
+  background: var(--surface);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 32px; margin-top: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  pointer-events: none;
+}
+
+.step { display: none; }
+.step.active { display: block; animation: fadeUp 0.45s cubic-bezier(0.25,0.46,0.45,0.94); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.step h2 { font-size: 24px; font-weight: 800; color: var(--white); margin: 0 0 6px; letter-spacing: -0.02em; }
+.step h2 .step-num { color: var(--green2); font-size: 32px; font-weight: 900; margin-right: 8px; vertical-align: baseline; }
+.subtitle { font-size: 14px; color: var(--text-secondary); font-weight: 400; margin: 0 0 24px; letter-spacing: 0.5px; }
+
+label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--text-secondary); margin: 20px 0 6px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+label:first-child { margin-top: 0; }
+
+input, select {
+  width: 100%; padding: 14px 16px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 15px; font-weight: 400; outline: none;
+  background: rgba(255,255,255,0.04); color: var(--text);
+  font-family: inherit; transition: border 0.3s, box-shadow 0.3s, background 0.3s;
+}
+input:focus, select:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--green-glow);
+  background: rgba(255,255,255,0.06);
+}
+input::placeholder { color: var(--muted); font-weight: 400; }
+select { cursor: pointer; }
+select option { background: #1a1a1a; color: var(--text); }
+
+input[type="date"] { color-scheme: dark; }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.7); cursor: pointer; opacity: 0.7; transition: opacity 0.2s; }
+input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
+
+select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23a1a1aa' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 5.646a.5.5 0 0 1 .708 0L8 8.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+  padding-right: 40px;
+}
+
+input.field-error, select.field-error {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.18) !important;
+  animation: shake 0.4s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.options { display: grid; gap: 14px; }
+.option { position: relative; }
+.option input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.option label {
+  display: block; border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px 20px; cursor: pointer; background: var(--surface);
+  transition: all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+  margin: 0; text-transform: none; letter-spacing: normal; font-size: 15px; font-weight: 400;
+}
+.option label:hover {
+  border-color: var(--border2); background: var(--surface2);
+  transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.option input:checked + label {
+  border-color: var(--green); background: rgba(8,116,67,0.08);
+  box-shadow: 0 0 0 3px var(--green-glow), 0 8px 30px rgba(0,0,0,0.2);
+}
+.option input:checked + label::after {
+  content: '✓'; position: absolute; top: 16px; right: 16px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--green); color: #fff;
+  font-size: 13px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  animation: popIn 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+@keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.option strong { display: block; font-size: 16px; font-weight: 700; color: var(--text); }
+.option span { display: block; color: var(--text-secondary); font-size: 13px; margin-top: 4px; font-weight: 400; }
+.package { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.price { font-weight: 900; color: var(--gold); white-space: nowrap; font-size: 17px; letter-spacing: -0.02em; }
+
+.actions { display: flex; gap: 12px; margin-top: 28px; }
+.btn {
+  border: 0; border-radius: var(--radius-sm); padding: 15px 24px;
+  font-weight: 700; font-size: 15px; cursor: pointer; flex: 1;
+  font-family: inherit; letter-spacing: 0.3px;
+  transition: all 0.25s cubic-bezier(0.25,0.46,0.45,0.94);
+  position: relative; overflow: hidden;
+}
+.btn::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent);
+  pointer-events: none;
+}
+.primary { background: var(--green); color: #fff; box-shadow: 0 8px 24px var(--green-glow); }
+.primary:hover { background: var(--green2); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(8,116,67,0.35); }
+.primary:active { transform: translateY(0); box-shadow: 0 4px 12px var(--green-glow); }
+.secondary { background: var(--surface2); color: var(--text-secondary); border: 1px solid var(--border); }
+.secondary:hover { background: var(--surface3); color: var(--text); transform: translateY(-1px); }
+.wa-btn { background: var(--wa); color: #fff; box-shadow: 0 8px 24px rgba(22,160,93,0.3); }
+.wa-btn:hover { background: #12924f; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(22,160,93,0.4); }
+.wa-btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+.summary {
+  background: rgba(8,116,67,0.04); border: 1px solid rgba(8,116,67,0.15);
+  border-radius: 14px; padding: 20px; margin-bottom: 8px;
+}
+.row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.row:last-child { border: 0; }
+.row span { color: var(--text-secondary); font-weight: 500; }
+.row strong { font-weight: 600; text-align: right; color: var(--text); }
+.total { font-size: 20px; font-weight: 900; color: var(--gold); }
+
+.check {
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 13px; color: var(--text-secondary);
+  margin-top: 20px; font-weight: 400; line-height: 1.7;
+  text-transform: none; letter-spacing: normal;
+}
+.check input[type="checkbox"] {
+  width: 20px; height: 20px; margin-top: 2px;
+  accent-color: var(--green); flex-shrink: 0; cursor: pointer;
+}
+
+.note { font-size: 12px; color: var(--muted); line-height: 1.7; font-weight: 400; }
+.hidden { display: none !important; }
+
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(20,20,20,0.95); backdrop-filter: blur(20px);
+  color: #fff; padding: 14px 28px; border-radius: 12px;
+  font-size: 14px; font-weight: 600; opacity: 0;
+  transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  z-index: 9990; pointer-events: none;
+  max-width: min(400px, 90vw); white-space: normal; text-align: center;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4); border: 1px solid var(--border);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.footer {
+  position: relative; z-index: 1;
+  text-align: center; padding: 32px 16px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
+}
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 22px; letter-spacing: 3px; }
+  .hero { padding: 32px 16px 36px; }
+  .card { padding: 20px; }
+  .actions { flex-direction: column; }
+  .btn { width: 100%; }
+  .logo-img, .logo-fallback { width: 96px; height: 96px; }
+  .banner-img { max-height: 320px; }
+  .banner-img-fallback { height: 220px; }
+  .step h2 { font-size: 20px; }
+  .step h2 .step-num { font-size: 26px; }
+  .step-labels { font-size: 9px; }
+  .package { flex-direction: column; gap: 4px; align-items: flex-start; }
+  .price { margin-top: 6px; }
+  .option label { padding: 14px 16px; }
+  .option input:checked + label::after { top: 12px; right: 12px; width: 20px; height: 20px; font-size: 11px; }
+  .toast { padding: 12px 20px; font-size: 13px; }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+::selection { background: var(--green); color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="aurora">
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <div class="logo-wrap">
+      <div class="logo-ring"></div>
+      <!-- ✏️ EDIT DI SINI: Ganti URL logo dengan gambar logo event kamu -->
+      <img
+        id="logoImg"
+        src="https://picsum.photos/seed/pramukarun-logo/120/120.jpg"
+        alt="Logo Pramuka Run"
+        class="logo-img"
+        onerror="handleImgError(this,'logo')"
+      >
+      <div class="logo-fallback" id="logoFallback">🏃</div>
+    </div>
+    <!-- ✏️ EDIT DI SINI: Ganti nama event -->
+    <h1>PRAMUKA RUN 2026</h1>
+    <p>Form Pendaftaran Tiket</p>
+  </div>
+</header>
+
+<section class="container banner-section">
+  <div class="banner-card" id="bannerCard">
+    <!-- ✏️ EDIT DI SINI: Ganti URL banner dengan gambar poster/flyer event kamu -->
+    <img
+      id="bannerImg"
+      src="https://picsum.photos/seed/pramukarun-banner/760/400.jpg"
+      alt="Banner Pramuka Run 2026"
+      class="banner-img"
+      onerror="handleImgError(this,'banner')"
+    >
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="progress-wrap">
+    <div class="progress" aria-label="Progress">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <div class="step-labels">
+      <span class="active-step">Data</span><span>Kategori</span><span>Paket</span><span>Jersey</span><span>Darurat</span><span>Bayar</span>
+    </div>
+  </div>
+
+  <form id="regForm" novalidate>
+
+    <!-- STEP 1: DATA PESERTA -->
+    <section class="card step active">
+      <h2><span class="step-num">01</span> Data Peserta</h2>
+      <p class="subtitle">Isi data peserta dengan benar dan lengkap.</p>
+      <label>Nama Lengkap *</label>
+      <input id="nama" required placeholder="Masukkan nama lengkap" autocomplete="name">
+      <div class="grid">
+        <div><label>NIK / Nomor Identitas *</label><input id="nik" required inputmode="numeric" placeholder="Nomor identitas" autocomplete="off"></div>
+        <div><label>Nomor WhatsApp *</label><input id="wa" required inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel"></div>
+      </div>
+      <div class="grid">
+        <div><label>Tempat Lahir *</label><input id="tempatLahir" required placeholder="Kota kelahiran"></div>
+        <div><label>Tanggal Lahir *</label><input id="tglLahir" type="date" required autocomplete="bday"></div>
+      </div>
+      <label>Jenis Kelamin *</label>
+      <select id="jk" required>
+        <option value="">Pilih jenis kelamin</option>
+        <option>Laki-laki</option>
+        <option>Perempuan</option>
+      </select>
+      <label>Email *</label>
+      <input id="email" type="email" required placeholder="nama@email.com" autocomplete="email">
+      <label>Alamat Lengkap *</label>
+      <input id="alamat" required placeholder="Alamat tempat tinggal" autocomplete="street-address">
+      <div class="grid">
+        <div><label>Kota / Kabupaten *</label><input id="kota" required placeholder="Kota atau kabupaten" autocomplete="address-level2"></div>
+        <div><label>Provinsi *</label><input id="provinsi" required placeholder="Provinsi" autocomplete="address-level1"></div>
+      </div>
+      <div class="actions"><button type="button" class="btn primary next">Lanjutkan →</button></div>
+    </section>
+
+    <!-- STEP 2: KATEGORI LARI -->
+    <section class="card step">
+      <h2><span class="step-num">02</span> Pilih Kategori</h2>
+      <p class="subtitle">Pilih jarak lari yang Anda ikuti.</p>
+      <!-- ✏️ EDIT DI SINI: Ganti/ tambah kategori lari sesuai event kamu -->
+      <div class="options">
+        <div class="option">
+          <input type="radio" name="kategori" id="km5" value="5 KM">
+          <label for="km5"><strong>5 KM</strong><span>Kategori lari 5 kilometer — cocok untuk beginner</span></label>
+        </div>
+        <div class="option">
+          <input type="radio" name="kategori" id="km10" value="10 KM">
+          <label for="km10"><strong>10 KM</strong><span>Kategori lari 10 kilometer — untuk runner berpengalaman</span></label>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn secondary prev">← Kembali</button>
+        <button type="button" class="btn primary next">Lanjutkan →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: PILIH PAKET -->
+    <section class="card step">
+      <h2><span class="step-num">03</span> Pilih Paket</h2>
+      <p class="subtitle">Pilih paket pendaftaran yang Anda inginkan.</p>
+      <!-- ✏️ EDIT DI SINI: Ganti nama paket, harga (data-price), dan deskripsi -->
+      <!-- data-price = harga dalam angka (tanpa Rp dan titik) -->
+      <!-- data-jersey = "1" jika paket include jersey, "0" jika tidak -->
+      <div class="options">
+        <div class="option">
+          <input type="radio" name="paket" id="p1" value="Paket 1 - Medali Only + E-Sertifikat" data-price="115000" data-jersey="0">
+          <label for="p1"><div class="package"><span><strong>Paket 1</strong><span>Medali Only + E-Sertifikat</span></span><b class="price">Rp115.000</b></div></label>
+        </div>
+        <div class="option">
+          <input type="radio" name="paket" id="p2" value="Paket 2 - Jersey Only + E-Sertifikat" data-price="115000" data-jersey="1">
+          <label for="p2"><div class="package"><span><strong>Paket 2</strong><span>Jersey Only + E-Sertifikat</span></span><b class="price">Rp115.000</b></div></label>
+        </div>
+        <div class="option">
+          <input type="radio" name="paket" id="p3" value="Paket 3 - Jersey + Medali + E-Sertifikat" data-price="175000" data-jersey="1">
+          <label for="p3"><div class="package"><span><strong>Paket 3</strong><span>Jersey + Medali + E-Sertifikat</span></span><b class="price">Rp175.000</b></div></label>
+        </div>
+        <div class="option">
+          <input type="radio" name="paket" id="p4" value="Paket 4 - Jersey Lengan Panjang + Medali + E-Sertifikat" data-price="199000" data-jersey="1">
+          <label for="p4"><div class="package"><span><strong>Paket 4</strong><span>Jersey Lengan Panjang + Medali + E-Sertifikat</span></span><b class="price">Rp199.000</b></div></label>
+        </div>
+        <div class="option">
+          <input type="radio" name="paket" id="pl" value="Limited Edition - Jersey Hitam + Medali + E-Sertifikat" data-price="199000" data-jersey="1">
+          <label for="pl"><div class="package"><span><strong>Limited Edition 🔥</strong><span>Jersey Hitam + Medali + E-Sertifikat</span></span><b class="price">Rp199.000</b></div></label>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn secondary prev">← Kembali</button>
+        <button type="button" class="btn primary next">Lanjutkan →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: UKURAN JERSEY -->
+    <section class="card step">
+      <h2><span class="step-num">04</span> Ukuran Jersey</h2>
+      <p class="subtitle">Pilih ukuran jika paket Anda termasuk jersey.</p>
+      <!-- ✏️ EDIT DI SINI: Ganti opsi ukuran jersey jika perlu -->
+      <div id="jerseyBox">
+        <label>Ukuran Jersey *</label>
+        <select id="ukuran">
+          <option value="">Pilih ukuran</option>
+          <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option>
+        </select>
+      </div>
+      <div id="noJersey" class="note hidden">Paket yang Anda pilih tidak termasuk jersey. Klik lanjut untuk meneruskan.</div>
+      <div class="actions">
+        <button type="button" class="btn secondary prev">← Kembali</button>
+        <button type="button" class="btn primary next">Lanjutkan →</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: KONTAK DARURAT -->
+    <section class="card step">
+      <h2><span class="step-num">05</span> Kontak Darurat</h2>
+      <p class="subtitle">Data ini digunakan jika diperlukan saat kegiatan.</p>
+      <label>Nama Kontak Darurat *</label>
+      <input id="kontak" required placeholder="Nama kontak darurat">
+      <div class="grid">
+        <div><label>Hubungan *</label><input id="hubungan" required placeholder="Contoh: Orang Tua"></div>
+        <div><label>Nomor WhatsApp *</label><input id="waDarurat" required inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn secondary prev">← Kembali</button>
+        <button type="button" class="btn primary next">Lanjutkan →</button>
+      </div>
+    </section>
+
+    <!-- STEP 6: RINGKASAN & PEMBAYARAN -->
+    <section class="card step">
+      <h2><span class="step-num">06</span> Ringkasan & Pembayaran</h2>
+      <p class="subtitle">Periksa data sebelum melanjutkan ke WhatsApp.</p>
+      <div class="summary" id="summary"></div>
+      <label class="check"><input type="checkbox" id="agree"> <span>Saya menyatakan data yang saya isi benar dan memahami bahwa proses pembayaran dan konfirmasi dilakukan melalui WhatsApp Admin.</span></label>
+      <div class="actions">
+        <button type="button" class="btn secondary prev">← Kembali</button>
+        <button type="button" id="payBtn" class="btn wa-btn">💬 Bayar via WhatsApp</button>
+      </div>
+      <p class="note" style="margin-top:16px">Setelah tombol ditekan, WhatsApp akan terbuka. Admin akan memberikan instruksi pembayaran QRIS melalui chat. Silakan ikuti instruksi admin dan kirim bukti pembayaran di chat yang sama.</p>
+    </section>
+
+  </form>
+</main>
+
+<footer class="footer container">
+  <!-- ✏️ EDIT DI SINI: Ganti nama event di footer -->
+  Pramuka Run 2026
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========================================
+   ✏️ KONFIGURASI — EDIT SESUAI KEbutuhan
+   ======================================== */
+
+// ✏️ GANTI nomor WhatsApp admin kamu (format internasional, tanpa +)
+// Contoh: 6281234567890 untuk nomor Indonesia 081234567890
+var ADMIN_WA = '6282385476220';
+
+// ✏️ GANTI nama event (digunakan di pesan WhatsApp)
+var EVENT_NAME = 'Pramuka Run 2026';
+
+/* ======================================== */
+
+var $ = function(id) { return document.getElementById(id); };
+var steps = Array.from(document.querySelectorAll('.step'));
+var dots  = Array.from(document.querySelectorAll('.dot'));
+var stepLabels = Array.from(document.querySelectorAll('.step-labels span'));
+var current = 0;
+
+function handleImgError(el, type) {
+  el.onerror = null;
+  if (type === 'logo') {
+    el.style.display = 'none';
+    var fb = document.getElementById('logoFallback');
+    if (fb) fb.classList.add('visible');
+  } else if (type === 'banner') {
+    var card = document.getElementById('bannerCard');
+    var div = document.createElement('div');
+    div.className = 'banner-img-fallback';
+    div.innerHTML = '<div class="bf-icon">\u{1F3DE}\u{FE0F}</div><div class="bf-text">' + EVENT_NAME + ' \u2014 Banner Promosi</div>';
+    card.replaceChild(div, el);
+  }
+}
+
+var money = function(n) {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency', currency: 'IDR', maximumFractionDigits: 0
+  }).format(n);
+};
+
+function selected(name) {
+  return document.querySelector('input[name="' + name + '"]:checked');
+}
+
+function toast(msg, dur) {
+  dur = dur || 2800;
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(function() { t.classList.remove('show'); }, dur);
+}
+
+function flashError(el) {
+  el.classList.add('field-error');
+  setTimeout(function() { el.classList.remove('field-error'); }, 2200);
+}
+
+function validateStep() {
+  if (current === 0) {
+    var ids = ['nama','nik','wa','tempatLahir','tglLahir','jk','email','alamat','kota','provinsi'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = $(ids[i]);
+      if (!el.value.trim()) {
+        toast('Mohon lengkapi semua data peserta.');
+        flashError(el);
+        el.focus();
+        return false;
+      }
+    }
+    var emailVal = $('email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      toast('Format email belum benar.');
+      flashError($('email'));
+      $('email').focus();
+      return false;
+    }
+  }
+  if (current === 1 && !selected('kategori')) {
+    toast('Silakan pilih kategori lari.');
+    return false;
+  }
+  if (current === 2 && !selected('paket')) {
+    toast('Silakan pilih paket pendaftaran.');
+    return false;
+  }
+  if (current === 3) {
+    var paket = selected('paket');
+    if (paket && paket.dataset.jersey === '1' && !$('ukuran').value) {
+      toast('Silakan pilih ukuran jersey.');
+      flashError($('ukuran'));
+      $('ukuran').focus();
+      return false;
+    }
+  }
+  if (current === 4) {
+    var eIds = ['kontak','hubungan','waDarurat'];
+    for (var j = 0; j < eIds.length; j++) {
+      var el2 = $(eIds[j]);
+      if (!el2.value.trim()) {
+        toast('Mohon lengkapi kontak darurat.');
+        flashError(el2);
+        el2.focus();
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+function render() {
+  steps.forEach(function(s, i) { s.classList.toggle('active', i === current); });
+  dots.forEach(function(d, i)  { d.classList.toggle('active', i <= current); });
+  stepLabels.forEach(function(l, i) { l.classList.toggle('active-step', i <= current); });
+  if (current === 3) {
+    var paket = selected('paket');
+    var hasJersey = paket && paket.dataset.jersey === '1';
+    $('jerseyBox').classList.toggle('hidden', !hasJersey);
+    $('noJersey').classList.toggle('hidden', hasJersey);
+  }
+  if (current === 5) buildSummary();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildSummary() {
+  var p = selected('paket');
+  if (!p) return;
+  var price = Number(p.dataset.price);
+  var jerseySize = p.dataset.jersey === '1' ? ($('ukuran').value || '-') : 'Tidak ada';
+  var rows = [
+    ['Nama', $('nama').value],
+    ['WhatsApp', $('wa').value],
+    ['Kategori', selected('kategori') ? selected('kategori').value : '-'],
+    ['Paket', p.value],
+    ['Ukuran Jersey', jerseySize],
+    ['Total Pembayaran', money(price)]
+  ];
+  var html = '';
+  for (var i = 0; i < rows.length; i++) {
+    var isTotal = i === rows.length - 1;
+    html += '<div class="row' + (isTotal ? ' total' : '') + '">';
+    html += '<span>' + rows[i][0] + '</span>';
+    html += '<strong>' + rows[i][1] + '</strong>';
+    html += '</div>';
+  }
+  $('summary').innerHTML = html;
+}
+
+document.querySelectorAll('.next').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    if (validateStep() && current < steps.length - 1) {
+      current++;
+      render();
+    }
+  });
+});
+document.querySelectorAll('.prev').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    if (current > 0) {
+      current--;
+      render();
+    }
+  });
+});
+
+ $('payBtn').addEventListener('click', function() {
+  if (!$('agree').checked) {
+    toast('Silakan centang persetujuan terlebih dahulu.');
+    return;
+  }
+  var p = selected('paket');
+  var price = Number(p.dataset.price);
+  var now = new Date();
+  var dateStr = now.getFullYear() +
+    ('0' + (now.getMonth()+1)).slice(-2) +
+    ('0' + now.getDate()).slice(-2);
+  var order = 'PR-' + dateStr + '-' + Math.floor(1000 + Math.random() * 9000);
+  var jerseySize = p.dataset.jersey === '1' ? $('ukuran').value : 'Tidak ada';
+  var msg = 'Halo Admin ' + EVENT_NAME + ' \u{1F64F}\n\n' +
+    'Saya ingin melakukan pendaftaran tiket.\n\n' +
+    'DATA PESERTA\n' +
+    'Nama Lengkap: ' + $('nama').value + '\n' +
+    'NIK/Identitas: ' + $('nik').value + '\n' +
+    'Tempat, Tanggal Lahir: ' + $('tempatLahir').value + ', ' + $('tglLahir').value + '\n' +
+    'Jenis Kelamin: ' + $('jk').value + '\n' +
+    'No. WhatsApp: ' + $('wa').value + '\n' +
+    'Email: ' + $('email').value + '\n' +
+    'Alamat: ' + $('alamat').value + ', ' + $('kota').value + ', ' + $('provinsi').value + '\n\n' +
+    'PESANAN\n' +
+    'Nomor Pesanan: ' + order + '\n' +
+    'Kategori: ' + (selected('kategori') ? selected('kategori').value : '-') + '\n' +
+    'Paket: ' + p.value + '\n' +
+    'Ukuran Jersey: ' + jerseySize + '\n' +
+    'Total Pembayaran: ' + money(price) + '\n\n' +
+    'KONTAK DARURAT\n' +
+    'Nama: ' + $('kontak').value + '\n' +
+    'Hubungan: ' + $('hubungan').value + '\n' +
+    'No. WhatsApp: ' + $('waDarurat').value + '\n\n' +
+    'Mohon dibantu untuk proses pembayaran QRIS. Saya akan mengikuti instruksi pembayaran dari Admin dan mengirimkan bukti pembayaran melalui WhatsApp ini.\n\n' +
+    'Terima kasih \u{1F64F}';
+  window.open('https://wa.me/' + ADMIN_WA + '?text=' + encodeURIComponent(msg), '_blank');
+  toast('WhatsApp terbuka! Silakan ikuti instruksi admin.');
+});
+</script>
+</body>
+</html>
